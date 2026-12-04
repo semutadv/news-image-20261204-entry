@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Whole Day — Friday 4 December 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#f8f2e2; }
+  body { font-family:"Liberation Sans", Arial, sans-serif; color:#1e2a22; }
+  .page { width:1024px; height:1024px; overflow:hidden; background:#f8f2e2; display:flex; flex-direction:column; }
+  .serif { font-family:"Liberation Serif", Georgia, serif; }
+
+  /* ---------- top bar ---------- */
+  .topbar { height:24px; background:#0e2f1e; color:#f3ead2; display:flex; justify-content:space-between; align-items:center; padding:0 14px; font-size:10.5px; letter-spacing:2.2px; font-weight:bold; }
+  .topbar .brand { color:#f8f2e2; }
+  .topbar .brand em { color:#d98a76; font-style:normal; }
+
+  /* ---------- masthead ---------- */
+  .masthead { height:88px; text-align:center; border-bottom:3px double #17452f; padding-top:7px; }
+  .masthead .paper { font-size:11px; letter-spacing:5px; color:#b23a2a; font-weight:bold; }
+  .masthead .date { font-family:"Liberation Serif", Georgia, serif; font-weight:bold; font-size:56px; line-height:1.04; color:#123c26; letter-spacing:.2px; }
+
+  /* ---------- ticker ---------- */
+  .ticker { height:26px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid #c9bfa4; font-family:"Liberation Serif", Georgia, serif; font-style:italic; font-size:13.8px; color:#a33327; white-space:nowrap; overflow:hidden; }
+  .ticker b { font-style:normal; }
+
+  /* ---------- numbers strip ---------- */
+  .numbers { height:52px; background:#17452f; color:#f8f2e2; display:flex; align-items:stretch; }
+  .numbers .lab { width:86px; display:flex; flex-direction:column; justify-content:center; padding-left:12px; font-size:10px; letter-spacing:1.6px; line-height:1.5; color:#e8dcc0; border-right:1px solid #2c5c40; font-weight:bold; }
+  .numbers .fig { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; border-right:1px solid #2c5c40; }
+  .numbers .fig:last-child { border-right:none; }
+  .numbers .n { font-family:"Liberation Serif", Georgia, serif; font-size:24px; font-weight:bold; line-height:1; color:#fdf8ec; }
+  .numbers .n span { color:#d98a76; }
+  .numbers .c { font-size:8.6px; letter-spacing:.4px; color:#cfdcc9; margin-top:3px; text-align:center; }
+
+  /* ---------- lead panels ---------- */
+  .leads { height:296px; display:flex; border-bottom:1px solid #17452f; }
+  .lead { flex:1; padding:0 12px 6px; border-right:1px solid #c9bfa4; display:flex; flex-direction:column; overflow:hidden; }
+  .lead:last-child { border-right:none; }
+  .scene { position:relative; margin:0 -12px; }
+  .scene svg { display:block; width:100%; }
+  .lead .scene svg { height:100px; }
+  .badge { position:absolute; top:6px; left:8px; width:24px; height:24px; border-radius:50%; background:#b23a2a; color:#fdf8ec; font-family:"Liberation Serif", Georgia, serif; font-weight:bold; font-size:15px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #f8f2e2; }
+  .scenetag { position:absolute; bottom:6px; right:8px; background:#b23a2a; color:#fdf8ec; font-size:8.5px; font-weight:bold; letter-spacing:1.4px; padding:2.5px 6px; }
+  .kicker { margin-top:7px; font-size:9.5px; font-weight:bold; letter-spacing:1.6px; color:#b23a2a; }
+  .lead h2 { font-family:"Liberation Serif", Georgia, serif; font-size:22px; line-height:1.08; color:#14231a; margin:3px 0 4px; }
+  .lead p { font-size:12px; line-height:1.34; color:#2c3a30; }
+  .why { margin-top:4px; font-family:"Liberation Serif", Georgia, serif; font-style:italic; font-size:11.8px; line-height:1.28; color:#a33327; }
+  .why b { font-style:normal; letter-spacing:.6px; }
+  .foot { margin-top:auto; padding-top:5px; display:flex; justify-content:space-between; align-items:center; }
+  .src { font-size:8.8px; letter-spacing:1.1px; color:#5c6e60; font-weight:bold; }
+  .chip { font-size:8.6px; font-weight:bold; letter-spacing:1.2px; padding:2.5px 7px; border-radius:2px; color:#fdf8ec; background:#17452f; }
+  .chip.official { background:#22352a; }
+  .chip.claim { background:#b23a2a; }
+  .chip.today { background:#f8f2e2; color:#a33327; border:1.4px solid #b23a2a; padding:1.2px 6px; }
+
+  /* ---------- timeline ---------- */
+  .timeline { height:24px; background:#e9dfc8; display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:11px; color:#33473a; border-bottom:1px solid #17452f; white-space:nowrap; }
+  .timeline b { color:#123c26; letter-spacing:.6px; }
+  .timeline .dia { color:#b23a2a; font-size:9px; }
+
+  /* ---------- secondary grid ---------- */
+  .grid { height:312px; display:flex; flex-direction:column; overflow:hidden; }
+  .grow { flex:1; display:flex; border-bottom:1px solid #c9bfa4; min-height:0; }
+  .grow:last-child { border-bottom:1px solid #17452f; }
+  .cell { flex:1; padding:0 9px 5px; border-right:1px solid #ddd2b4; display:flex; flex-direction:column; overflow:hidden; min-height:0; min-width:0; }
+  .cell:last-child { border-right:none; }
+  .cell .scene { margin:0 -9px; }
+  .cell .badge { width:19px; height:19px; font-size:12px; top:5px; left:6px; }
+  .cell .scenetag { font-size:7.4px; bottom:4px; right:5px; padding:1.6px 4px; }
+  .cell .scene svg { height:53px; }
+  .cell .kicker { margin-top:3px; font-size:8.4px; letter-spacing:1.2px; }
+  .cell h3 { font-family:"Liberation Serif", Georgia, serif; font-size:14.2px; line-height:1.1; color:#14231a; margin:2px 0 2px; }
+  .cell p { font-size:10.6px; line-height:1.25; color:#2c3a30; }
+  .cell .foot { padding-top:2px; }
+  .cell .src { font-size:7.9px; }
+  .cell .chip { font-size:7.8px; padding:2px 5px; }
+  .cell .chip.today { padding:.8px 4px; }
+
+  /* ---------- bottom: map + briefs ---------- */
+  .bottom { height:154px; display:flex; border-bottom:1px solid #17452f; }
+  .map { width:338px; background:#123c26; color:#f3ead2; padding:7px 10px 6px; display:flex; flex-direction:column; }
+  .map .mh { display:flex; justify-content:space-between; font-size:9.5px; font-weight:bold; letter-spacing:1.8px; }
+  .map .mh span { color:#d98a76; }
+  .map svg { display:block; margin-top:2px; }
+  .map .cap { margin-top:auto; font-size:9.3px; color:#cfdcc9; }
+  .briefs { flex:1; padding:5px 12px 2px 14px; }
+  .briefs .bh { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1.6px solid #17452f; padding-bottom:2px; }
+  .briefs .bh .t { font-family:"Liberation Serif", Georgia, serif; font-weight:bold; font-size:15px; color:#123c26; letter-spacing:.4px; }
+  .briefs .bh .n { font-size:9px; font-weight:bold; letter-spacing:1.4px; color:#b23a2a; }
+  .briefs .cols { display:flex; gap:18px; margin-top:3px; }
+  .briefs ul { list-style:none; flex:1; }
+  .briefs li { font-size:10.2px; line-height:1.42; color:#2c3a30; white-space:nowrap; overflow:hidden; }
+  .briefs li b.no { color:#b23a2a; font-family:"Liberation Serif", Georgia, serif; margin-right:4px; }
+  .briefs li b.rg { color:#123c26; letter-spacing:.3px; }
+
+  /* ---------- footers ---------- */
+  .datecheck { height:28px; margin:0; padding:3px 12px 0; font-size:9.4px; line-height:1.3; color:#5c4a3a; overflow:hidden; }
+  .datecheck b { color:#a33327; letter-spacing:.8px; }
+  .legend { height:14px; text-align:center; font-size:9.2px; color:#5c6e60; letter-spacing:.3px; }
+  .legend b { color:#17452f; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div class="brand">THE WHOLE DAY <em>·</em> THE WORLD ON ONE PAGE</div>
+    <div>31 SOURCED STORIES · ALL SIX CONTINENTS</div>
+  </div>
+
+  <div class="masthead">
+    <div class="paper">THE WHOLE DAY</div>
+    <div class="date">Friday 4 December 2026</div>
+  </div>
+
+  <div class="ticker">Kyiv mourns as Zelenskyy seeks interceptors &nbsp;·&nbsp; Kim returns home from China &nbsp;·&nbsp; Tehran claims Hormuz mine hits &nbsp;·&nbsp; US jobs due 13:30 UTC &nbsp;·&nbsp; Italy strike halts trains</div>
+
+  <div class="numbers">
+    <div class="lab">FRIDAY<br>IN NUMBERS</div>
+    <div class="fig"><div class="n">13<span>+</span></div><div class="c">killed in Kyiv strikes this week</div></div>
+    <div class="fig"><div class="n">13:30 <span>UTC</span></div><div class="c">US November jobs report due</div></div>
+    <div class="fig"><div class="n">€112bn</div><div class="c">Europe's 2026 extreme-weather cost</div></div>
+    <div class="fig"><div class="n">3,834</div><div class="c">daily flu patients, England</div></div>
+    <div class="fig"><div class="n">40–41<span>°C</span></div><div class="c">western Sydney heat peak</div></div>
+    <div class="fig"><div class="n">5–3</div><div class="c">Sindarov leads Gukesh, Game 9</div></div>
+  </div>
+
+  <div class="leads">
+    <!-- 1 UKRAINE -->
+    <div class="lead">
+      <div class="scene">
+        <svg viewBox="0 0 330 104">
+          <rect width="330" height="104" fill="#5d7183"/>
+          <rect y="78" width="330" height="26" fill="#2c3a30"/>
+          <g fill="#8fa3b3"><circle cx="290" cy="16" r="1.6"/><circle cx="250" cy="9" r="1.3"/><circle cx="40" cy="12" r="1.3"/><circle cx="120" cy="8" r="1.2"/></g>
+          <g stroke="#e2574c" stroke-width="1.6"><path d="M298 22 l0 14 M291 29 l14 0 M293 24 l10 10 M303 24 l-10 10"/></g>
+          <rect x="34" y="22" width="118" height="58" fill="#3d4c3a"/>
+          <g fill="#f3d98b">
+            <rect x="44" y="30" width="12" height="9"/><rect x="64" y="30" width="12" height="9" fill="#26302a"/><rect x="84" y="30" width="12" height="9"/><rect x="104" y="30" width="12" height="9" fill="#26302a"/><rect x="124" y="30" width="12" height="9"/>
+            <rect x="44" y="46" width="12" height="9" fill="#26302a"/><rect x="64" y="46" width="12" height="9"/><rect x="84" y="46" width="12" height="9" fill="#26302a"/><rect x="104" y="46" width="12" height="9"/><rect x="124" y="46" width="12" height="9" fill="#26302a"/>
+            <rect x="44" y="62" width="12" height="9"/><rect x="64" y="62" width="12" height="9" fill="#26302a"/><rect x="84" y="62" width="12" height="9"/><rect x="104" y="62" width="12" height="9"/><rect x="124" y="62" width="12" height="9" fill="#26302a"/>
+          </g>
+          <g stroke="#1e2a22" stroke-width="1.4"><path d="M104 46 l12 9 M116 46 l-12 9"/></g>
+          <rect x="196" y="14" width="3" height="66" fill="#1e2a22"/>
+          <rect x="199" y="40" width="46" height="11" fill="#4a7dbb"/><rect x="199" y="51" width="46" height="11" fill="#e8c33c"/>
+          <rect x="30" y="80" width="126" height="4" fill="#1e2a22"/>
+        </svg>
+        <div class="badge">1</div><div class="scenetag">FLAGS AT HALF MAST</div>
+      </div>
+      <div class="kicker">UKRAINE · WAR</div>
+      <h2>Kyiv holds Day of Mourning as Zelenskyy seeks interceptors</h2>
+      <p>Three days of Russian strikes killed 13+ in the capital; a jet drone hit the Oasis mall in Obolon, killing four, with no air-raid warning. Mayor Klitschko declared Friday a day of mourning. Zelenskyy urges partners to speed up Patriot interceptor deliveries.</p>
+      <div class="why"><b>WHY IT MATTERS —</b> Fast jet drones are slipping past Kyiv's defences as winter bites.</div>
+      <div class="foot"><div class="src">BBC · REUTERS · GUARDIAN</div><div class="chip">CONFIRMED</div></div>
+    </div>
+
+    <!-- 2 EAST ASIA -->
+    <div class="lead">
+      <div class="scene">
+        <svg viewBox="0 0 330 104">
+          <rect width="330" height="104" fill="#e8b98a"/>
+          <rect y="52" width="330" height="52" fill="#c96f4a"/>
+          <circle cx="262" cy="40" r="17" fill="#f6d98c"/>
+          <path d="M0 62 Q60 48 120 58 T330 54 V104 H0 Z" fill="#7a4a34"/>
+          <rect x="0" y="86" width="330" height="4" fill="#4c3226"/>
+          <g stroke="#4c3226" stroke-width="2"><path d="M14 86 v6 M64 86 v6 M114 86 v6 M164 86 v6 M214 86 v6 M264 86 v6 M314 86 v6"/></g>
+          <g>
+            <rect x="28" y="58" width="238" height="24" rx="4" fill="#274435"/>
+            <rect x="252" y="52" width="42" height="30" rx="5" fill="#1d3325"/>
+            <rect x="258" y="58" width="20" height="10" fill="#9fb8a4"/>
+            <g fill="#f3d98b"><rect x="42" y="66" width="14" height="8"/><rect x="66" y="66" width="14" height="8"/><rect x="90" y="66" width="14" height="8"/><rect x="114" y="66" width="14" height="8"/><rect x="138" y="66" width="14" height="8"/><rect x="162" y="66" width="14" height="8"/><rect x="186" y="66" width="14" height="8"/><rect x="210" y="66" width="14" height="8"/></g>
+            <rect x="28" y="56" width="238" height="4" fill="#b23a2a"/>
+            <circle cx="52" cy="84" r="5" fill="#14231a"/><circle cx="96" cy="84" r="5" fill="#14231a"/><circle cx="228" cy="84" r="5" fill="#14231a"/><circle cx="272" cy="84" r="5" fill="#14231a"/>
+          </g>
+        </svg>
+        <div class="badge">2</div><div class="scenetag">HOME BY DAWN</div>
+      </div>
+      <div class="kicker">EAST ASIA · DIPLOMACY</div>
+      <h2>Kim Jong Un returns home after China state visit</h2>
+      <p>KCNA confirmed Kim crossed back into North Korea at dawn aboard his armoured train from Tianjin, after talks with Xi Jinping in Beijing and a port tour; he said the visit advanced ties 'to a new stage'.</p>
+      <div class="why"><b>WHY IT MATTERS —</b> A closer Beijing–Pyongyang axis rattles Seoul and Tokyo.</div>
+      <div class="foot"><div class="src">KCNA · REUTERS · YONHAP</div><div class="chip official">OFFICIAL</div></div>
+    </div>
+
+    <!-- 3 IRAN -->
+    <div class="lead">
+      <div class="scene">
+        <svg viewBox="0 0 330 104">
+          <rect width="330" height="104" fill="#d9c9a3"/>
+          <rect y="56" width="330" height="48" fill="#5d7d8c"/>
+          <g stroke="#f8f2e2" stroke-width="1.4" opacity=".55"><path d="M0 66 q14 -4 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/><path d="M0 92 q14 -4 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0"/></g>
+          <g>
+            <path d="M52 62 L278 62 L262 80 L70 80 Z" fill="#22352a"/>
+            <rect x="66" y="50" width="150" height="12" fill="#37473d"/>
+            <rect x="88" y="38" width="34" height="12" fill="#b23a2a"/><rect x="128" y="38" width="34" height="12" fill="#7d97a3"/><rect x="168" y="38" width="34" height="12" fill="#c9a227"/>
+            <rect x="228" y="30" width="16" height="32" fill="#e8e0cc"/><rect x="231" y="34" width="10" height="6" fill="#5d7d8c"/>
+            <rect x="234" y="18" width="4" height="14" fill="#22352a"/>
+          </g>
+          <g fill="#14231a">
+            <circle cx="108" cy="94" r="6"/><circle cx="196" cy="97" r="5"/><circle cx="282" cy="92" r="5.5"/>
+          </g>
+          <g stroke="#14231a" stroke-width="1.3"><path d="M108 88 v-4 M103 90 l-3 -3 M113 90 l3 -3 M196 92 v-4 M282 86 v-4"/></g>
+          <path d="M20 70 Q120 52 210 62 T322 56" stroke="#b23a2a" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+        </svg>
+        <div class="badge">3</div><div class="scenetag">MINE CLAIM</div>
+      </div>
+      <div class="kicker">IRAN · STRAIT OF HORMUZ</div>
+      <h2>Tehran claims more tankers hit sea mines in Hormuz</h2>
+      <p>The IRGC navy said Friday three oil tankers struck naval mines since Thursday night near Khasab and Musandam and caught fire; no vessel was named, monitors have not verified the claim, and CENTCOM says the main transit routes remain clear of mines.</p>
+      <div class="why"><b>WHY IT MATTERS —</b> A fifth of the world's seaborne oil passes through the strait.</div>
+      <div class="foot"><div class="src">REUTERS · AL JAZEERA</div><div class="chip claim">CLAIM</div></div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div><b>DAWN</b> Kim crosses home by train</div><div class="dia">◆</div>
+    <div><b>MORNING</b> Italy strike halts trains</div><div class="dia">◆</div>
+    <div><b>13:30 UTC</b> US jobs report due</div><div class="dia">◆</div>
+    <div><b>AFTERNOON</b> Bolton sentencing, Maryland</div><div class="dia">◆</div>
+    <div><b>TONIGHT</b> Falcon 9 launch window opens</div>
+  </div>
+
+  <div class="grid">
+    <div class="grow">
+      <!-- 4 US ECONOMY -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#e9dfc8"/>
+            <g fill="#17452f"><rect x="18" y="34" width="17" height="22"/><rect x="42" y="26" width="17" height="30"/><rect x="66" y="18" width="17" height="38"/></g>
+            <rect x="90" y="40" width="17" height="16" fill="#b23a2a"/>
+            <circle cx="152" cy="29" r="21" fill="#f8f2e2" stroke="#17452f" stroke-width="3"/>
+            <path d="M152 29 L152 15 M152 29 L163 34" stroke="#b23a2a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="152" cy="29" r="3" fill="#17452f"/>
+            <text x="152" y="59" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#17452f" font-family="Liberation Sans">13:30 UTC</text>
+          </svg>
+          <div class="badge">4</div>
+        </div>
+        <div class="kicker">UNITED STATES · ECONOMY</div>
+        <h3>Markets await US November jobs report ahead of Fed</h3>
+        <p>Forecasts see ~90k payrolls (Oct: 165k) and 4.1% jobless; final labour read before the 9 Dec Fed call.</p>
+        <div class="foot"><div class="src">BLS · CNBC</div><div class="chip today">TODAY</div></div>
+      </div>
+      <!-- 5 ITALY -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#dce5d3"/>
+            <rect y="48" width="196" height="14" fill="#8a9a86"/>
+            <g><rect x="48" y="8" width="100" height="42" rx="10" fill="#b23a2a"/>
+            <rect x="60" y="15" width="32" height="15" rx="3" fill="#dce5d3"/><rect x="104" y="15" width="32" height="15" rx="3" fill="#dce5d3"/>
+            <circle cx="66" cy="40" r="4.5" fill="#f6d98c"/><circle cx="130" cy="40" r="4.5" fill="#f6d98c"/>
+            <rect x="48" y="33" width="100" height="3.4" fill="#7e2a1e"/></g>
+            <g transform="rotate(-9 160 18)"><rect x="128" y="10" width="66" height="15" fill="#f8f2e2" stroke="#b23a2a" stroke-width="1.6"/><text x="161" y="21" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b23a2a" font-family="Liberation Sans">ON STRIKE</text></g>
+          </svg>
+          <div class="badge">5</div>
+        </div>
+        <div class="kicker">ITALY · LABOUR</div>
+        <h3>General strike halts rail, transit and schools in Italy</h3>
+        <p>Grassroots unions stage a nationwide Friday walkout hitting high-speed rail, ports and clinics.</p>
+        <div class="foot"><div class="src">REUTERS</div><div class="chip">CONFIRMED</div></div>
+      </div>
+      <!-- 6 AUSTRALIA COURTS -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#e9dfc8"/>
+            <g transform="rotate(-8 70 32)">
+              <path d="M28 12 h66 l14 14 v26 h-80 Z" fill="#b23a2a"/>
+              <circle cx="42" cy="24" r="5" fill="#f8f2e2"/>
+              <text x="70" y="38" text-anchor="middle" font-size="16" font-weight="bold" fill="#f8f2e2" font-family="Liberation Serif">SALE</text>
+              <text x="70" y="49" text-anchor="middle" font-size="7.5" fill="#f8d9d2" font-family="Liberation Sans">PRICES DROPPED?</text>
+            </g>
+            <g stroke="#17452f" stroke-width="2.4" fill="none"><path d="M132 14 v26 M118 40 h28 M132 14 l-12 0 M132 14 l12 0"/><path d="M120 40 l-6 10 h12 Z" fill="#17452f"/><path d="M144 40 l-6 10 h12 Z" fill="#17452f"/><path d="M122 54 h20"/></g>
+          </svg>
+          <div class="badge">6</div><div class="scenetag">COURT RULES</div>
+        </div>
+        <div class="kicker">AUSTRALIA · COURTS</div>
+        <h3>Court rules Woolworths ran illusory discounts</h3>
+        <p>Federal Court finds the grocer hiked prices briefly before 'Prices Dropped' promos.</p>
+        <div class="foot"><div class="src">ABC · GUARDIAN</div><div class="chip official">OFFICIAL</div></div>
+      </div>
+      <!-- 7 EUROPE CLIMATE -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#f3e3d3"/>
+            <circle cx="168" cy="14" r="10" fill="#e07b39"/>
+            <g><rect x="16" y="38" width="20" height="16" fill="#7d97a3"/><rect x="44" y="30" width="20" height="24" fill="#c96f4a"/><rect x="72" y="20" width="20" height="34" fill="#b23a2a"/><rect x="100" y="10" width="20" height="44" fill="#8e2318"/></g>
+            <path d="M0 56 Q24 50 48 55 T96 55 T144 53 T196 55 V62 H0 Z" fill="#5d7d8c"/>
+            <text x="152" y="42" font-size="13" font-weight="bold" fill="#8e2318" font-family="Liberation Serif">€112bn</text>
+          </svg>
+          <div class="badge">7</div>
+        </div>
+        <div class="kicker">EUROPE · CLIMATE</div>
+        <h3>Extreme weather to cost Europe €112bn in 2026</h3>
+        <p>ECB-linked study says heatwaves and floods cut output and could hit €304bn by 2030.</p>
+        <div class="foot"><div class="src">GUARDIAN</div><div class="chip official">OFFICIAL</div></div>
+      </div>
+      <!-- 8 UK HEALTH -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#f8f2e2"/>
+            <g stroke="#c9bfa4" stroke-width="1"><path d="M12 14 h172 M12 28 h172 M12 42 h172"/></g>
+            <path d="M12 48 L58 42 L102 30 L146 18 L184 8" stroke="#b23a2a" stroke-width="3" fill="none"/>
+            <g fill="#b23a2a"><circle cx="58" cy="42" r="3"/><circle cx="102" cy="30" r="3"/><circle cx="146" cy="18" r="3"/><circle cx="184" cy="8" r="3.4"/></g>
+            <g transform="translate(14 6)"><rect x="0" y="0" width="15" height="15" fill="#17452f"/><rect x="6" y="3" width="3.4" height="9" fill="#f8f2e2"/><rect x="3" y="6" width="9" height="3.4" fill="#f8f2e2"/></g>
+            <text x="36" y="59" font-size="10.5" font-weight="bold" fill="#17452f" font-family="Liberation Serif">3,834 IN BEDS</text>
+          </svg>
+          <div class="badge">8</div>
+        </div>
+        <div class="kicker">UNITED KINGDOM · HEALTH</div>
+        <h3>England hits record early-December flu admissions</h3>
+        <p>Daily flu patients averaged 3,834 — more than double last year — straining NHS hospitals.</p>
+        <div class="foot"><div class="src">GUARDIAN · NHS</div><div class="chip official">OFFICIAL</div></div>
+      </div>
+    </div>
+    <div class="grow">
+      <!-- 9 AUSTRALIA WEATHER -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#f0c98f"/>
+            <circle cx="34" cy="20" r="13" fill="#e07b39"/>
+            <g stroke="#e07b39" stroke-width="2.4"><path d="M34 2 v5 M34 33 v5 M16 20 h5 M47 20 h5 M21 7 l3.4 3.4 M47 7 l-3.4 3.4"/></g>
+            <g fill="#7a4a34"><rect x="86" y="34" width="12" height="22"/><rect x="102" y="26" width="14" height="30"/><rect x="120" y="38" width="10" height="18"/><rect x="134" y="30" width="16" height="26"/></g>
+            <rect x="0" y="56" width="196" height="6" fill="#7a4a34"/>
+            <g><rect x="166" y="10" width="7" height="34" rx="3.5" fill="#f8f2e2" stroke="#8e2318" stroke-width="1.6"/><rect x="167.8" y="24" width="3.4" height="18" fill="#b23a2a"/><circle cx="169.5" cy="48" r="6" fill="#b23a2a"/></g>
+            <text x="158" y="9" font-size="10" font-weight="bold" fill="#8e2318" font-family="Liberation Serif">40°C+</text>
+          </svg>
+          <div class="badge">9</div>
+        </div>
+        <div class="kicker">AUSTRALIA · WEATHER</div>
+        <h3>Extreme heatwave bakes western Sydney past 40°C</h3>
+        <p>BoM issues extreme heat and fire danger alerts across NSW, Victoria, SA and WA.</p>
+        <div class="foot"><div class="src">BOM · GUARDIAN</div><div class="chip official">OFFICIAL</div></div>
+      </div>
+      <!-- 10 US JUSTICE -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#dce5d3"/>
+            <path d="M28 22 L98 6 L168 22 Z" fill="#17452f"/>
+            <rect x="24" y="24" width="148" height="5" fill="#17452f"/>
+            <g fill="#f8f2e2" stroke="#17452f" stroke-width="1.2"><rect x="36" y="31" width="10" height="20"/><rect x="66" y="31" width="10" height="20"/><rect x="96" y="31" width="10" height="20"/><rect x="126" y="31" width="10" height="20"/><rect x="152" y="31" width="10" height="20"/></g>
+            <rect x="24" y="53" width="148" height="4" fill="#17452f"/><rect x="18" y="58" width="160" height="4" fill="#17452f"/>
+            <circle cx="98" cy="15" r="3.4" fill="#b23a2a"/>
+          </svg>
+          <div class="badge">10</div><div class="scenetag">SENTENCING</div>
+        </div>
+        <div class="kicker">UNITED STATES · JUSTICE</div>
+        <h3>Ex-NSA chief John Bolton faces sentencing</h3>
+        <p>Faces up to 5 years in Maryland after an Espionage Act plea; media fight the secrecy bid.</p>
+        <div class="foot"><div class="src">DOJ · AL JAZEERA</div><div class="chip today">TODAY</div></div>
+      </div>
+      <!-- 11 SUDAN -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#e8d9b8"/>
+            <rect y="48" width="196" height="14" fill="#a98f5f"/>
+            <g><path d="M52 26 L92 10 L132 26 Z" fill="#b23a2a"/><rect x="60" y="26" width="64" height="24" fill="#f8f2e2"/><rect x="86" y="36" width="12" height="14" fill="#7a4a34"/>
+            <rect x="84" y="15" width="16" height="16" fill="#f8f2e2"/><rect x="90" y="17.4" width="4" height="11.2" fill="#b23a2a"/><rect x="86.4" y="21" width="11.2" height="4" fill="#b23a2a"/></g>
+            <g stroke="#22352a" stroke-width="2.2"><path d="M150 12 l22 12 M172 12 l-22 12"/><circle cx="161" cy="18" r="3.4" fill="#22352a"/></g>
+            <path d="M161 24 L120 40" stroke="#22352a" stroke-width="1.2" stroke-dasharray="3 3"/>
+          </svg>
+          <div class="badge">11</div><div class="scenetag">AID SITE HIT</div>
+        </div>
+        <div class="kicker">SUDAN · AFRICA / UN</div>
+        <h3>UN condemns Darfur drone strike on aid house</h3>
+        <p>Guterres demands accountability after a drone struck CARE International's Nyala site.</p>
+        <div class="foot"><div class="src">UN · AL JAZEERA</div><div class="chip">CONFIRMED</div></div>
+      </div>
+      <!-- 12 VENEZUELA -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#b9cdd6"/>
+            <circle cx="172" cy="12" r="8" fill="#f6d98c"/>
+            <path d="M0 50 Q50 42 100 47 T196 44 V62 H0 Z" fill="#5d7d8c"/>
+            <g transform="rotate(-8 92 30)"><path d="M20 34 Q60 22 118 26 L164 30 L118 36 Q60 42 20 34Z" fill="#f8f2e2"/><path d="M96 25 L112 12 L122 12 L112 27 Z" fill="#b23a2a"/><path d="M96 37 L110 48 L119 48 L110 35 Z" fill="#17452f"/><circle cx="140" cy="30" r="3" fill="#5d7d8c"/></g>
+            <g><rect x="14" y="8" width="30" height="6" fill="#e8c33c"/><rect x="14" y="14" width="30" height="6" fill="#2c4a8a"/><rect x="14" y="20" width="30" height="6" fill="#b23a2a"/><rect x="12" y="6" width="2.4" height="28" fill="#22352a"/></g>
+          </svg>
+          <div class="badge">12</div><div class="scenetag">EXILE ENDS</div>
+        </div>
+        <div class="kicker">VENEZUELA · AMERICAS</div>
+        <h3>Opposition leader González returns from exile</h3>
+        <p>The 2024 vote winner returns to Caracas after two years in exile, despite an arrest warrant.</p>
+        <div class="foot"><div class="src">AP · REUTERS</div><div class="chip">CONFIRMED</div></div>
+      </div>
+      <!-- 13 CHESS -->
+      <div class="cell">
+        <div class="scene">
+          <svg viewBox="0 0 196 62">
+            <rect width="196" height="62" fill="#e9dfc8"/>
+            <g>
+              <rect x="10" y="10" width="13" height="13" fill="#22352a"/><rect x="23" y="10" width="13" height="13" fill="#f8f2e2"/><rect x="36" y="10" width="13" height="13" fill="#22352a"/><rect x="49" y="10" width="13" height="13" fill="#f8f2e2"/>
+              <rect x="10" y="23" width="13" height="13" fill="#f8f2e2"/><rect x="23" y="23" width="13" height="13" fill="#22352a"/><rect x="36" y="23" width="13" height="13" fill="#f8f2e2"/><rect x="49" y="23" width="13" height="13" fill="#22352a"/>
+              <rect x="10" y="36" width="13" height="13" fill="#22352a"/><rect x="23" y="36" width="13" height="13" fill="#f8f2e2"/><rect x="36" y="36" width="13" height="13" fill="#22352a"/><rect x="49" y="36" width="13" height="13" fill="#f8f2e2"/>
+            </g>
+            <path d="M84 50 v-16 m0 0 c-5 -2 -6 -8 -3 -11 m3 11 c5 -2 6 -8 3 -11 M78 50 h12 M80 42 h8 M84 20 v-5 M81 15 h6" stroke="#22352a" stroke-width="2.6" fill="none"/>
+            <path d="M112 50 v-12 m0 0 c-4 -2 -5 -6 -2.4 -9 m2.4 9 c4 -2 5 -6 2.4 -9 M107 50 h10" stroke="#b23a2a" stroke-width="2.4" fill="none"/>
+            <text x="138" y="34" font-size="24" font-weight="bold" fill="#123c26" font-family="Liberation Serif">5–3</text>
+            <text x="138" y="48" font-size="7.6" font-weight="bold" fill="#b23a2a" font-family="Liberation Sans">GAME 9 TODAY</text>
+          </svg>
+          <div class="badge">13</div>
+        </div>
+        <div class="kicker">SWITZERLAND · CHESS</div>
+        <h3>Gukesh trails Sindarov 3–5 entering Game 9</h3>
+        <p>Uzbek challenger holds White and a two-point lead in Geneva's World Chess Championship.</p>
+        <div class="foot"><div class="src">FIDE · BNN</div><div class="chip today">TODAY</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="map">
+      <div class="mh"><div>WHERE IT HAPPENED</div><span>PINS 1–13</span></div>
+      <svg viewBox="0 0 318 100">
+        <g fill="#7fa886">
+          <path d="M18 30 L34 16 L62 10 L92 12 L108 20 L104 32 L88 38 L84 50 L68 46 L58 56 L44 44 L26 42 Z"/>
+          <path d="M72 60 L90 56 L96 68 L90 88 L80 92 L74 76 Z"/>
+          <path d="M150 34 L162 24 L178 26 L184 36 L176 44 L160 42 Z"/>
+          <path d="M158 46 L178 40 L192 48 L196 62 L188 84 L174 88 L164 68 Z"/>
+          <path d="M186 22 L226 12 L272 12 L300 20 L308 32 L292 42 L268 38 L256 50 L240 40 L220 42 L204 34 Z"/>
+          <path d="M238 52 L252 50 L256 58 L246 62 L238 58 Z"/>
+          <path d="M262 74 L288 70 L298 80 L290 90 L270 88 L262 82 Z"/>
+          <path d="M150 22 L160 14 L172 16 L170 26 L156 28 Z"/>
+        </g>
+        <g font-family="Liberation Sans" font-weight="bold" font-size="8.5" text-anchor="middle">
+          <g><circle cx="66" cy="30" r="7" fill="#b23a2a"/><text x="66" y="33.4" fill="#fdf8ec">4</text></g>
+          <g><circle cx="80" cy="34" r="7" fill="#b23a2a"/><text x="80" y="37.4" fill="#fdf8ec">10</text></g>
+          <g><circle cx="82" cy="60" r="7" fill="#b23a2a"/><text x="82" y="63.4" fill="#fdf8ec">12</text></g>
+          <g><circle cx="160" cy="24" r="7" fill="#b23a2a"/><text x="160" y="27.4" fill="#fdf8ec">8</text></g>
+          <g><circle cx="172" cy="33" r="7" fill="#b23a2a"/><text x="172" y="36.4" fill="#fdf8ec">5</text></g>
+          <g><circle cx="163" cy="38" r="7" fill="#b23a2a"/><text x="163" y="41.4" fill="#fdf8ec">13</text></g>
+          <g><circle cx="183" cy="27" r="7" fill="#b23a2a"/><text x="183" y="30.4" fill="#fdf8ec">7</text></g>
+          <g><circle cx="196" cy="30" r="7" fill="#b23a2a"/><text x="196" y="33.4" fill="#fdf8ec">1</text></g>
+          <g><circle cx="182" cy="56" r="7" fill="#b23a2a"/><text x="182" y="59.4" fill="#fdf8ec">11</text></g>
+          <g><circle cx="228" cy="42" r="7" fill="#b23a2a"/><text x="228" y="45.4" fill="#fdf8ec">3</text></g>
+          <g><circle cx="288" cy="28" r="7" fill="#b23a2a"/><text x="288" y="31.4" fill="#fdf8ec">2</text></g>
+          <g><circle cx="282" cy="80" r="7" fill="#b23a2a"/><text x="282" y="83.4" fill="#fdf8ec">6</text></g>
+          <g><circle cx="294" cy="88" r="7" fill="#b23a2a"/><text x="294" y="91.4" fill="#fdf8ec">9</text></g>
+        </g>
+      </svg>
+      <div class="cap">All 6 continents mapped · Pins match panels 1–13</div>
+    </div>
+    <div class="briefs">
+      <div class="bh"><div class="t">AND ALSO — MORE BRIEFS</div><div class="n">18 BRIEFS · STORIES 14–31</div></div>
+      <div class="cols">
+        <ul>
+          <li><b class="no">14</b><b class="rg">NIGERIA</b> — Boko Haram attack kills nine travellers (REUTERS)</li>
+          <li><b class="no">15</b><b class="rg">SPACE</b> — Falcon 9 to fly radar satellite today (BARCHART)</li>
+          <li><b class="no">16</b><b class="rg">SPORT</b> — Villa hit six on Europe's biggest night (BBC)</li>
+          <li><b class="no">17</b><b class="rg">MARKETS</b> — Trump token craters to about one cent (REUTERS)</li>
+          <li><b class="no">18</b><b class="rg">WEST BANK</b> — Israel razes six settler outposts (REUTERS)</li>
+          <li><b class="no">19</b><b class="rg">CRYPTO</b> — Bitcoin steadies near $53k after quantum rout (CNBC)</li>
+          <li><b class="no">20</b><b class="rg">RUSSIA–US</b> — Moscow warns US journalist held by ICE (ST)</li>
+          <li><b class="no">21</b><b class="rg">S. KOREA</b> — Seoul shares open sharply higher on chip gains (YONHAP)</li>
+          <li><b class="no">22</b><b class="rg">AVIATION</b> — South Korea fines 15 foreign airlines (YONHAP)</li>
+        </ul>
+        <ul>
+          <li><b class="no">23</b><b class="rg">AUSTRALIA</b> — Monash IVF hacked; patient data stolen (ABC)</li>
+          <li><b class="no">24</b><b class="rg">N. ZEALAND</b> — NZ tapped to chair UAE CPTPP talks (RNZ)</li>
+          <li><b class="no">25</b><b class="rg">S. ASIA</b> — Bangladesh urges India to start Ganga talks (HINDU)</li>
+          <li><b class="no">26</b><b class="rg">MAGHREB</b> — UNESCO zellige mosaic row (AP)</li>
+          <li><b class="no">27</b><b class="rg">GLOBAL</b> — UNDP warns human progress stalled to new low (UNDP)</li>
+          <li><b class="no">28</b><b class="rg">EUROPE</b> — EU widens checks on ~670 Russian shadow ships (FR)</li>
+          <li><b class="no">29</b><b class="rg">US · SPACE</b> — Ex-NASA man admits $40k rover wheel theft (ST)</li>
+          <li><b class="no">30</b><b class="rg">FOOTBALL</b> — Japan faces Colombia in U-17 World Cup last 16 (FIFA)</li>
+          <li><b class="no">31</b><b class="rg">LANGUAGE</b> — Māori word 'kaitiakitanga' most beautiful (RNZ)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="datecheck"><b>DATE CHECK — NOT 4 DECEMBER, LEFT OUT:</b> Jensen Huang Senate hearing (3 Dec) · India women's quota vote (3 Dec) · Europa Clipper flyby (3 Dec) · Türkiye MS4 Çorum quake (3 Dec) · Nepal 3,915 missing declared dead (3 Dec) · EU Meta scam-ads finding (3 Dec) · Spain vote (29 Nov) · Gaza tent flood death (3 Dec)</div>
+
+  <div class="legend"><b>CONFIRMED</b> 2+ outlets · <b>OFFICIAL</b> court/agency · <b>CLAIM</b> 1 side · <b>TODAY</b> scheduled · Every story happened or was first reported on Friday 4 December 2026 (any time zone). Scenes are editorial illustrations, not photographs.</div>
+
+</div>
+</body>
+</html>
